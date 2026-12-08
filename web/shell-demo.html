@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+    <title>Shell Demo</title>
+    <meta name="theme-color" content="#0b0b0f" />
+    <link rel="icon" href="data:," />
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0b0b0f;
+        --panel: rgba(24, 24, 30, 0.86);
+        --text: #e9e9ef;
+        --muted: #9a9aa8;
+        --line: rgba(255, 255, 255, 0.12);
+      }
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: var(--bg);
+        color: var(--text);
+        font: 14px/1.4 system-ui, -apple-system, 'Segoe UI', sans-serif;
+        overflow: hidden;
+        overscroll-behavior: none;
+      }
+      #stage {
+        position: fixed;
+        inset: 0;
+        background: radial-gradient(120% 90% at 50% 40%, #1b1b24 0%, var(--bg) 70%);
+      }
+      /* top right, where the console's corner is: clear of both screens */
+      #bar {
+        position: fixed;
+        right: max(12px, env(safe-area-inset-right));
+        top: max(10px, env(safe-area-inset-top));
+        display: flex;
+        gap: 6px;
+        padding: 6px;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        backdrop-filter: blur(8px);
+        z-index: 2;
+        max-width: calc(100vw - 32px);
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+      /* landscape: a column down the right edge, beside the console */
+      @media (min-aspect-ratio: 1/1) {
+        #bar {
+          flex-direction: column;
+          align-items: stretch;
+        }
+      }
+      #bar button {
+        font: 13px/1.2 system-ui, -apple-system, 'Segoe UI', sans-serif;
+        color: var(--text);
+        background: transparent;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 5px 10px;
+        cursor: pointer;
+      }
+      #bar button[aria-pressed='true'] {
+        background: rgba(255, 255, 255, 0.14);
+      }
+      #bar button:focus-visible {
+        outline: 2px solid #7aa2ff;
+        outline-offset: 2px;
+      }
+      #log {
+        position: fixed;
+        bottom: max(10px, env(safe-area-inset-bottom));
+        left: 12px;
+        color: var(--muted);
+        font: 12px/1.4 ui-monospace, Menlo, monospace;
+        z-index: 2;
+        pointer-events: none;
+        white-space: pre;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="stage"></div>
+    <div id="log" aria-live="polite"></div>
+    <div id="bar" role="toolbar" aria-label="Shell demo controls">
+      <button id="mode-3d" type="button" aria-pressed="true">3D</button>
+      <button id="mode-flat" type="button" aria-pressed="false">Flat</button>
+      <button id="lid" type="button">Close lid</button>
+      <button id="pause" type="button">Pause</button>
+      <button id="view" type="button">Reset view</button>
+    </div>
+    <script type="module" src="/src/shell-demo/main.js"></script>
+  </body>
+</html>

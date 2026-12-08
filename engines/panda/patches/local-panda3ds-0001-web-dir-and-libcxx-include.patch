@@ -1,0 +1,29 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 8e93a479..65d75e25 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -767,8 +767,10 @@ if(EMSCRIPTEN AND EXISTS "${CMAKE_SOURCE_DIR}/../headless/headless.cpp")
+ endif()
+ 
+ # panda3ds-wasm: browser build (JS drives the frame loop and reads the two screens)
+-if(EMSCRIPTEN AND EXISTS "${CMAKE_SOURCE_DIR}/../web/web_main.cpp")
+-    add_executable(AlberWeb "${CMAKE_SOURCE_DIR}/../web/web_main.cpp")
++# web-3ds: the directory holding web_main.cpp is configurable (engines/panda/web in our tree)
++set(PANDA_WASM_WEB_DIR "${CMAKE_SOURCE_DIR}/../web" CACHE PATH "Directory containing web_main.cpp")
++if(EMSCRIPTEN AND EXISTS "${PANDA_WASM_WEB_DIR}/web_main.cpp")
++    add_executable(AlberWeb "${PANDA_WASM_WEB_DIR}/web_main.cpp")
+     target_link_libraries(AlberWeb PRIVATE AlberCore)
+     target_link_options(AlberWeb PRIVATE -sENVIRONMENT=web -sALLOW_MEMORY_GROWTH=1 -sINITIAL_MEMORY=268435456 -sMAXIMUM_MEMORY=2147483648 -sSTACK_SIZE=2097152 -sFORCE_FILESYSTEM=1
+         -sMIN_WEBGL_VERSION=2 -sMAX_WEBGL_VERSION=2 -sGL_TRACK_ERRORS=0 -lidbfs.js
+diff --git a/src/core/renderer_gl/textures.cpp b/src/core/renderer_gl/textures.cpp
+index 7f4c31bf..6f7d95b6 100644
+--- a/src/core/renderer_gl/textures.cpp
++++ b/src/core/renderer_gl/textures.cpp
+@@ -1,6 +1,7 @@
+ #include "renderer_gl/textures.hpp"
+ #include "colour.hpp"
+ #include <array>
++#include <vector>  // web-3ds: newer libc++ (emsdk 7.x) no longer includes it transitively
+ 
+ using namespace Helpers;
+ 

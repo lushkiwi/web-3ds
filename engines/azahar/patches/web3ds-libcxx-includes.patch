@@ -1,0 +1,60 @@
+diff --git a/externals/httplib/httplib.h b/externals/httplib/httplib.h
+index c49e50e69..828b92a0a 100644
+--- a/externals/httplib/httplib.h
++++ b/externals/httplib/httplib.h
+@@ -213,6 +213,7 @@ using socket_t = int;
+ #include <climits>
+ #include <condition_variable>
+ #include <cstring>
++#include <exception>
+ #include <errno.h>
+ #include <fcntl.h>
+ #include <fstream>
+diff --git a/src/common/hash.h b/src/common/hash.h
+index c08e4b2a0..119a196d4 100644
+--- a/src/common/hash.h
++++ b/src/common/hash.h
+@@ -7,6 +7,7 @@
+ #include <cstddef>
+ #include <cstring>
+ #include <string>
++#include <type_traits>
+ #include <xxhash.h>
+ #include "cityhash.h"
+ #include "common/common_types.h"
+diff --git a/src/common/web_util.cpp b/src/common/web_util.cpp
+index a2bbc01dc..aed9a03be 100644
+--- a/src/common/web_util.cpp
++++ b/src/common/web_util.cpp
+@@ -2,6 +2,7 @@
+ // Licensed under GPLv2 or any later version
+ // Refer to the misc/licenses/gplv2.txt file included.
+ 
++#include <cstdlib>
+ #include "web_util.h"
+ 
+ namespace Common {
+diff --git a/src/network/artic_base/artic_base_client.h b/src/network/artic_base/artic_base_client.h
+index 193ccde63..11c1e263d 100644
+--- a/src/network/artic_base/artic_base_client.h
++++ b/src/network/artic_base/artic_base_client.h
+@@ -13,6 +13,7 @@
+ #include "string"
+ #include "thread"
+ #include "utility"
++#include <vector>
+ 
+ #include "artic_base_common.h"
+ #include "network/socket_manager.h"
+diff --git a/src/video_core/pica/shader_setup.h b/src/video_core/pica/shader_setup.h
+index 319042958..e29b14fbf 100644
+--- a/src/video_core/pica/shader_setup.h
++++ b/src/video_core/pica/shader_setup.h
+@@ -4,6 +4,7 @@
+ 
+ #pragma once
+ 
++#include <algorithm>
+ #include <optional>
+ #include "common/vector_math.h"
+ #include "video_core/pica/packed_attribute.h"

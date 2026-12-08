@@ -1,0 +1,7 @@
+Imported from https://github.com/DomenicoGonnelli/gaemboy-3ds-web
+commit 6b6285edbf145073247a43fd7cbe7ad1497e483f (2026-11-19)
+Paths: azahar-web/{scripts,patches,frontend,web,tests} -> engines/azahar/; LICENSE, CREDITS.md,
+README.md -> UPSTREAM-README.md, docs/DEV-NOTES-it.md -> UPSTREAM-DEV-NOTES-it.md
+Local changes: see README.md "Changes we made" (paths in scripts/, new patches/web3ds-libcxx-includes.patch,
+WORKERFS/IDBFS export + web/gaemboy3ds-worker.js preRun fix, scripts/deploy-pages.sh removed,
+scripts/bench-chrome.mjs + scripts/iotest-chrome.mjs added).
