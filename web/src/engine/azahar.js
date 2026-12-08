@@ -11,6 +11,7 @@
 //   engine.touch(x, y, down);                  // bottom screen, 0..319 x 0..239
 //   engine.frames                              // emulated frames so far (poll for new frames)
 //   await engine.saveState(1); await engine.loadState(1);
+//   engine.setPaused(true);                    // stop the frame loop until setPaused(false)
 //
 // One engine runs one game for the life of the page: the canvas can't be taken back
 // from the worker, so switching games means reloading.
@@ -202,6 +203,8 @@ export class Engine extends EventTarget {
   }
 
   setFastForward(on) { this.writeI('throttle', on ? 0 : 1); }
+  // Stops or restarts the frame loop. Commands (save states, syncs) still work while paused.
+  setPaused(on) { this.worker?.postMessage({ type: 'pause', paused: !!on }); }
 
   command(action, data = {}) {
     if (!this.worker) return Promise.reject(new Error('No game is running.'));

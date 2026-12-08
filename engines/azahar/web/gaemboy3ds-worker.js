@@ -281,6 +281,32 @@ function instrumentTicks() {
     if (performance.now() - lastPerfFlush >= 1000) flushPerf();
   };
 }
+// Pause: the frame loop schedules each tick through __gb3ds_mc (gb3ds_schedule_next). While
+// paused, the tick that arrives is parked instead of run, so the loop stops; resuming sends it
+// again. Commands (save states, syncs) still run while paused.
+let paused = false;
+let parked = false;
+function installPause() {
+  const mc = self.__gb3ds_mc;
+  if (!mc || mc.__gbPausable || !mc.port1.onmessage) return;
+  const tick = mc.port1.onmessage;
+  mc.__gbPausable = true;
+  mc.port1.onmessage = (e) => {
+    if (paused) {
+      parked = true;
+      return;
+    }
+    tick(e);
+  };
+}
+function setPaused(on) {
+  installPause();
+  paused = !!on;
+  if (!paused && parked) {
+    parked = false;
+    self.__gb3ds_mc?.port2.postMessage(0);
+  }
+}
 instrumentGL();
 instrumentFileReads();
 let lastPerfFlush = performance.now();
@@ -308,6 +334,7 @@ function flushPerf() {
 // tick wrapper also flushes; the interval covers idle periods and installs the tick wrapper.
 setInterval(() => {
   instrumentTicks();
+  installPause();
   if (performance.now() - lastPerfFlush >= 1000) flushPerf();
 }, 1000);
 
@@ -562,6 +589,10 @@ async function createWithMemoryRetry(options) {
 self.onmessage = async ({ data }) => {
   if (data.type === 'sync') {
     syncSaves('request').catch((err) => logLine(`[gaemboy] save sync failed: ${err}`));
+    return;
+  }
+  if (data.type === 'pause') {
+    setPaused(data.paused);
     return;
   }
   if (data.type === 'microphone-buffer') {

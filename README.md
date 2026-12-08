@@ -89,7 +89,8 @@ commercial games. `engines/panda/README.md` has the numbers.
 
 ## Known gaps
 
-- No pause, and no emulated HOME menu: the engine has neither.
+- No pause button in the app, and no emulated HOME menu. The engine can pause (`Engine.setPaused`),
+  but the app doesn't use it yet.
 - One player and one touch point.
 - No camera or microphone UI. The engine supports both, but the app doesn't expose them yet.
 - No cheats UI. The engine supports cheats too.
