@@ -53,7 +53,7 @@ checks out submodules *before* applying the patch, but do not run `git submodule
 ## Build
 
 ```sh
-cd /Users/shikharjoshi/Developer/web-3ds
+cd web-3ds   # the repository root
 engines/panda/build.sh fetch   # clone Panda3DS into third_party/Panda3DS, checkout 92e53d2, submodules, apply patches/
 engines/panda/build.sh build   # emcmake + ninja into third_party/build-panda-wasm (sources ~/emsdk/emsdk_env.sh only)
 engines/panda/build.sh stage   # copy AlberWeb.{js,wasm} + the player into build/panda/

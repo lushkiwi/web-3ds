@@ -25,7 +25,7 @@ The upstream README and Italian dev notes are kept as `UPSTREAM-README.md` and
 ## Build (exact steps)
 
 ```sh
-cd /Users/shikharjoshi/Developer/web-3ds
+cd web-3ds   # the repository root
 engines/azahar/scripts/fetch-azahar-full.sh   # -> third_party/azahar-full (gitignored), applies all 3 patches
 engines/azahar/scripts/build.sh               # -> third_party/build-azahar-wasm, then copies to build/azahar/
 python3 engines/azahar/scripts/serve.py 8766  # http://localhost:8766/ with COOP/COEP/CORP headers
